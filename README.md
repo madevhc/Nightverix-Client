@@ -54,7 +54,7 @@ Cualquier uso que vaya más allá de la simple visualización del código requie
 
 Por seguridad, aquí no se publican:
 
-- El módulo de inicio de sesión con Microsoft (`src-tauri/src/account/auth.rs`).
+- El módulo de inicio de sesión con Microsoft.
 - Las claves y credenciales. Los nombres de las variables están en `.env.example`.
 - La configuración del servidor de cuentas y su documentación interna.
 - El script y la clave con los que se firman las versiones oficiales.
