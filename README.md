@@ -127,26 +127,23 @@ Las transferencias rechazan rutas fuera del destino, enlaces, nombres no válido
 
 ## Interfaz dentro del juego
 
-Vive en `nightverix-runtime/src/main/java/net/nightverix/runtime/ui`. Se abre con **Mayús derecha** en instancias
-de Vanilla, Fabric, Forge y NeoForge de la 1.16.5 a la 1.21.11, y de Vanilla en 1.7.10, 1.8.9 y 1.12.2. El mismo JAR sirve para todas: en Vanilla arranca el juego
-(`NightverixBootstrap`) y en las demás se añade como agente de Java (`NightverixAgent`), sin instalar ningún mod.
+Menú de módulos y HUD propios, sin instalar ningún mod. Viene incluida en el launcher: actívala junto al botón **Jugar** y
+ábrela con **Mayús derecha** dentro del juego.
 
-En 1.16.5 y 1.17.1 no hay soporte para Forge.
+| Cargador | Versiones |
+| --- | --- |
+| Vanilla | 1.7.10, 1.8.9, 1.12.2 y de la 1.16.5 a la 1.21.11 |
+| Fabric | De la 1.16.5 a la 1.21.11 |
+| Forge | De la 1.18.1 a la 1.21.11 |
+| NeoForge | Hasta la 1.21.11 |
 
-El Runtime se compila para Java 8, que es el que usan las versiones antiguas. Las diferencias entre épocas del juego
-están en `Platform` (ventana, teclado y ratón: LWJGL 3 o LWJGL 2) y en `GameBridge` (los datos de la partida), cada una
-con su variante `Modern` y `Legacy`.
+En Forge y NeoForge depende también de las versiones que publica cada cargador.
 
-- `MenuView` y `EditorView`: el menú de módulos y el editor del HUD.
-- `HudWidgets`: cada módulo que se dibuja en pantalla.
-- `RuntimeModuleRegistry`: el catálogo de módulos y su configuración.
-- `ChatClearance`: sube los módulos por encima del chat mientras hay mensajes.
-- `NightverixTransformPipeline` y `NightverixHooks`: los puntos del juego donde se engancha la interfaz.
-- `resources/nightverix/names/<versión>.tsv`: los nombres internos de cada versión de Minecraft. Los genera
-  `nightverix-runtime/tools/build_names.py` a partir de `tools/names.tsv` y de las tablas públicas de Fabric y Forge; los
-  de 1.7.10, 1.8.9 y 1.12.2 salen de `build_legacy_names.py` y `names_legacy.tsv`.
-- Para añadir una versión: genera su tabla, añádela a la lista de `src-tauri/src/loaders/runtime.rs` y a la de
-  `src/api/instances.ts`, y pruébala en el juego.
+- **HUD:** FPS, coordenadas, bioma, reloj, ping, RAM, teclas, efectos y gráficos.
+- **Combate:** CPS, enfriamiento, armadura, tótems, durabilidad y hitboxes.
+- **Visual:** zoom, fullbright, puntero, menos partículas, marcador y barra de jefe.
+- **Juego:** chat con hora e historial largo, y un F3 con los datos que elijas.
 
-Tras cambiar el código, ejecuta `npm run build:runtime`. La letra y los iconos se empaquetan en
-`resources/nightverix/ui-atlas.bin`, que genera `nightverix-runtime/tools/build_ui_atlas.py`.
+Cada elemento se puede mover y cambiar de tamaño desde **Editar HUD**.
+
+El código está en `nightverix-runtime/`.
