@@ -1,0 +1,107 @@
+# clave	mcp	obf	-	srg	descriptor obf
+Minecraft	net.minecraft.client.Minecraft	ave		net.minecraft.client.Minecraft
+GameSettings	net.minecraft.client.settings.GameSettings	avh		net.minecraft.client.settings.GameSettings
+EntityRenderer	net.minecraft.client.renderer.EntityRenderer	bfk		net.minecraft.client.renderer.EntityRenderer
+GuiIngame	net.minecraft.client.gui.GuiIngame	avo		net.minecraft.client.gui.GuiIngame
+GuiNewChat	net.minecraft.client.gui.GuiNewChat	avt		net.minecraft.client.gui.GuiNewChat
+ChatLine	net.minecraft.client.gui.ChatLine	ava		net.minecraft.client.gui.ChatLine
+GuiChat	net.minecraft.client.gui.GuiChat	awv		net.minecraft.client.gui.GuiChat
+Gui	net.minecraft.client.gui.Gui	avp		net.minecraft.client.gui.Gui
+RenderManager	net.minecraft.client.renderer.entity.RenderManager	biu		net.minecraft.client.renderer.entity.RenderManager
+I18n	net.minecraft.client.resources.I18n	bnq		net.minecraft.client.resources.I18n
+NetHandlerPlayClient	net.minecraft.client.network.NetHandlerPlayClient	bcy		net.minecraft.client.network.NetHandlerPlayClient
+NetworkPlayerInfo	net.minecraft.client.network.NetworkPlayerInfo	bdc		net.minecraft.client.network.NetworkPlayerInfo
+Entity	net.minecraft.entity.Entity	pk		net.minecraft.entity.Entity
+EntityLivingBase	net.minecraft.entity.EntityLivingBase	pr		net.minecraft.entity.EntityLivingBase
+EntityPlayer	net.minecraft.entity.player.EntityPlayer	wn		net.minecraft.entity.player.EntityPlayer
+InventoryPlayer	net.minecraft.entity.player.InventoryPlayer	wm		net.minecraft.entity.player.InventoryPlayer
+World	net.minecraft.world.World	adm		net.minecraft.world.World
+EnumSkyBlock	net.minecraft.world.EnumSkyBlock	ads		net.minecraft.world.EnumSkyBlock
+Biome	net.minecraft.world.biome.BiomeGenBase	ady		net.minecraft.world.biome.BiomeGenBase
+ItemStack	net.minecraft.item.ItemStack	zx		net.minecraft.item.ItemStack
+Items	net.minecraft.init.Items	zy		net.minecraft.init.Items
+Potion	net.minecraft.potion.Potion	pe		net.minecraft.potion.Potion
+PotionEffect	net.minecraft.potion.PotionEffect	pf		net.minecraft.potion.PotionEffect
+Minecraft.getMinecraft	getMinecraft	A		func_71410_x	()Lave;
+Minecraft.updateDisplay	updateDisplay	h		func_175601_h	()V
+Minecraft.runTick	runTick	s		func_71407_l	()V
+Minecraft.setIngameFocus	setIngameFocus	n		func_71381_h	()V
+Minecraft.setIngameNotInFocus	setIngameNotInFocus	o		func_71364_i	()V
+Minecraft.getNetHandler	getNetHandler	u		func_147114_u	()Lbcy;
+Minecraft.getRenderManager	getRenderManager	af		func_175598_ae	()Lbiu;
+Minecraft.isUnicode	isUnicode	d		func_152349_b	()Z
+Minecraft.currentScreen	currentScreen	m		field_71462_r	
+Minecraft.theWorld	theWorld	f		field_71441_e	
+Minecraft.thePlayer	thePlayer	h		field_71439_g	
+Minecraft.gameSettings	gameSettings	t		field_71474_y	
+Minecraft.ingameGUI	ingameGUI	q		field_71456_v	
+GameSettings.hideGUI	hideGUI	aA		field_74319_N	
+GameSettings.showDebugInfo	showDebugInfo	aC		field_74330_P	
+GameSettings.gammaSetting	gammaSetting	aJ		field_74333_Y	
+GameSettings.particleSetting	particleSetting	aM		field_74362_aa	
+GameSettings.guiScale	guiScale	aL		field_74335_Z	
+EntityRenderer.getFOVModifier	getFOVModifier	a		func_78481_a	(FZ)F
+EntityRenderer.updateLightmap	updateLightmap	g		func_78472_g	(F)V
+GuiIngame.showCrosshair	showCrosshair	b		func_175183_b	()Z
+GuiIngame.getChatGUI	getChatGUI	d		func_146158_b	()Lavt;
+GuiIngame.getUpdateCounter	getUpdateCounter	e		func_73834_c	()I
+Gui.drawTexturedModalRect	drawTexturedModalRect	b		func_73729_b	(IIIIII)V
+GuiNewChat.drawnChatLines	drawnChatLines	i		field_146253_i	
+GuiNewChat.getChatWidth	getChatWidth	f		func_146228_f	()I
+GuiNewChat.getChatScale	getChatScale	h		func_146244_h	()F
+GuiNewChat.getLineCount	getLineCount	i		func_146232_i	()I
+ChatLine.getUpdatedCounter	getUpdatedCounter	b		func_74540_b	()I
+RenderManager.setDebugBoundingBox	setDebugBoundingBox	b		func_178629_b	(Z)V
+RenderManager.debugBoundingBox	debugBoundingBox	t		field_85095_o	
+I18n.format	format	a		func_135052_a	(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+NetHandlerPlayClient.getPlayerInfo	getPlayerInfo	a		func_175102_a	(Ljava/util/UUID;)Lbdc;
+NetHandlerPlayClient.playerInfoMap	playerInfoMap	i		field_147310_i	
+NetworkPlayerInfo.getResponseTime	getResponseTime	c		func_178853_c	()I
+NetworkPlayerInfo.responseTime	responseTime	c		field_78829_b	
+Entity.posX	posX	s		field_70165_t	
+Entity.posY	posY	t		field_70163_u	
+Entity.posZ	posZ	u		field_70161_v	
+Entity.rotationYaw	rotationYaw	y		field_70177_z	
+Entity.dimension	dimension	am		field_71093_bK	
+Entity.getUniqueID	getUniqueID	aK		func_110124_au	()Ljava/util/UUID;
+Entity.getPosition	getPosition	c		func_180425_c	()Lcj;
+Entity.getCommandSenderName	getCommandSenderName	e_		func_70005_c_	()Ljava/lang/String;
+EntityLivingBase.getHealth	getHealth	bn		func_110143_aJ	()F
+EntityLivingBase.getActivePotionEffects	getActivePotionEffects	bl		func_70651_bq	()Ljava/util/Collection;
+EntityLivingBase.getHeldItem	getHeldItem	bA		func_70694_bm	()Lzx;
+EntityPlayer.inventory	inventory	bi		field_71071_by	
+InventoryPlayer.armorItemInSlot	armorItemInSlot	e		func_70440_f	(I)Lzx;
+InventoryPlayer.getSizeInventory	getSizeInventory	o_		func_70302_i_	()I
+InventoryPlayer.getStackInSlot	getStackInSlot	a		func_70301_a	(I)Lzx;
+World.getWorldTime	getWorldTime	L		func_72820_D	()J
+World.getBiome	getBiome	b		func_180494_b	(Lcj;)Lady;
+World.getLightFor	getLightFor	b		func_175642_b	(Lads;Lcj;)I
+Biome.biomeName	biomeName	ah		field_76791_y	
+ItemStack.getItem	getItem	b		func_77973_b	()Lzw;
+ItemStack.stackSize	stackSize	b		field_77994_a	
+ItemStack.isItemStackDamageable	isItemStackDamageable	e		func_77984_f	()Z
+ItemStack.getItemDamage	getItemDamage	h		func_77952_i	()I
+ItemStack.getMaxDamage	getMaxDamage	j		func_77958_k	()I
+ItemStack.getDisplayName	getDisplayName	q		func_82833_r	()Ljava/lang/String;
+Potion.potionTypes	potionTypes	a		field_76425_a	
+Potion.isBadEffect	isBadEffect	g		func_76398_f	()Z
+Potion.getLiquidColor	getLiquidColor	k		func_76401_j	()I
+PotionEffect.getPotionID	getPotionID	a		func_76456_a	()I
+PotionEffect.getDuration	getDuration	b		func_76459_b	()I
+PotionEffect.getAmplifier	getAmplifier	c		func_76458_c	()I
+PotionEffect.getEffectName	getEffectName	g		func_76453_d	()Ljava/lang/String;
+BossStatus	net.minecraft.entity.boss.BossStatus	bfc		net.minecraft.entity.boss.BossStatus
+GuiOverlayDebug	net.minecraft.client.gui.GuiOverlayDebug	avv		net.minecraft.client.gui.GuiOverlayDebug
+IChatComponent	net.minecraft.util.IChatComponent	eu		net.minecraft.util.IChatComponent
+ChatComponentText	net.minecraft.util.ChatComponentText	fa		net.minecraft.util.ChatComponentText
+GuiIngame.renderScoreboard	renderScoreboard	a		func_180475_a	(Lauk;Lavr;)V
+GuiIngame.renderBossHealth	renderBossHealth	j		func_73828_d	()V
+Gui.drawRect	drawRect	a		func_73734_a	(IIIII)V
+GuiNewChat.drawChat	drawChat	a		func_146230_a	(I)V
+GuiNewChat.printChatMessage	printChatMessage	a		func_146234_a	(Leu;I)V
+GuiOverlayDebug.renderDebugInfoLeft	renderDebugInfoLeft	a		func_180798_a	()V
+GuiOverlayDebug.renderDebugInfoRight	renderDebugInfoRight	b		func_175239_b	(Lavr;)V
+IChatComponent.appendSibling	appendSibling	a		func_150257_a	(Leu;)Leu;
+Entity.rotationPitch	rotationPitch	z		field_70125_A	
+BossStatus.bossName	bossName	c		field_82827_c	
+BossStatus.statusBarTime	statusBarTime	b		field_82826_b	

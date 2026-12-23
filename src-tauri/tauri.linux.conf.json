@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "targets": ["deb"],
+    "category": "Game",
+    "createUpdaterArtifacts": false,
+    "linux": {
+      "deb": {
+        "section": "games",
+        "recommends": ["pkexec"]
+      }
+    }
+  }
+}

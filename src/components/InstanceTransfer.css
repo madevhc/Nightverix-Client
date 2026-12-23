@@ -1,0 +1,196 @@
+.instance-transfer__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid #ffffff12;
+  background: #161426aa;
+  border-radius: 14px;
+}
+.instance-transfer__toolbar > span {
+  font-size: 13px;
+  color: #aaa6c2;
+}
+.instance-transfer__toolbar > div {
+  display: flex;
+  gap: 10px;
+}
+.instance-transfer__overlay {
+  position: fixed;
+  inset: 40px 0 0;
+  z-index: 120;
+  background: #060511cc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  backdrop-filter: blur(8px);
+}
+.instance-transfer__dialog {
+  width: min(620px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+  background: linear-gradient(140deg, #211d3b, #12111f);
+  border: 1px solid #ffffff22;
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 20px 100px #0008;
+}
+.instance-transfer__eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #a09bff;
+}
+.instance-transfer__dialog h2 {
+  font-size: 26px;
+  margin: 10px 0;
+}
+.instance-transfer__dialog header p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #aaa6bf;
+  margin: 0;
+}
+.instance-transfer__dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #c2bfd3;
+  font-size: 13px;
+}
+.instance-transfer__dialog input:not([type="checkbox"]),
+.instance-transfer__dialog select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid #ffffff20;
+  border-radius: 9px;
+  background: #100f1a;
+  color: #eeeaf9;
+  padding: 11px 12px;
+  font: inherit;
+}
+.instance-transfer__dialog input:disabled,
+.instance-transfer__dialog select:disabled {
+  opacity: 0.65;
+}
+.instance-transfer__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.instance-transfer__dialog .instance-transfer__check {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.instance-transfer__check input {
+  accent-color: #6863ff;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.instance-transfer__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #ffffff06;
+}
+.instance-transfer__summary span {
+  font-size: 12px;
+  color: #b1abc8;
+}
+.instance-transfer__hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #a7a1bc;
+}
+.instance-transfer__formats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.instance-transfer__formats button {
+  font: inherit;
+  text-align: left;
+  padding: 16px 12px;
+  color: #ded9ee;
+  border: 1px solid #ffffff18;
+  background: #ffffff04;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.instance-transfer__formats button[aria-pressed="true"] {
+  border-color: #817aff;
+  background: #635aff20;
+}
+.instance-transfer__formats strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.instance-transfer__formats small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #ada6c5;
+}
+.instance-transfer__dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+}
+.instance-transfer__success {
+  color: #a6e9c7;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.instance-transfer__error {
+  background: #49243680;
+  border: 1px solid #e783a440;
+  padding: 12px;
+  border-radius: 10px;
+  color: #ffbccd;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.instance-transfer__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.instance-transfer__progress progress {
+  width: 100%;
+  accent-color: #746cff;
+}
+.instance-transfer__progress small {
+  color: #a6a0bd;
+  font-size: 11px;
+}
+.instance-transfer__dialog :focus-visible {
+  outline: 2px solid #aaa3ff;
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .instance-transfer__formats {
+    grid-template-columns: 1fr;
+  }
+  .instance-transfer__dialog {
+    padding: 20px;
+  }
+  .instance-transfer__toolbar > span {
+    display: none;
+  }
+}

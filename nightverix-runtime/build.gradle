@@ -1,0 +1,106 @@
+import org.objectweb.asm.ClassReader
+import org.objectweb.asm.ClassWriter
+import org.objectweb.asm.commons.ClassRemapper
+import org.objectweb.asm.commons.Remapper
+
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.ow2.asm:asm-commons:9.10.1'
+    }
+}
+
+plugins {
+    id 'java'
+}
+
+group = 'net.nightverix'
+version = '0.1.0'
+
+// Permite generar un hotfix mientras una partida tiene bloqueado el build
+// normal: gradlew -PnightverixBuildDir=build-hotfix build.
+if (findProperty('nightverixBuildDir') != null) {
+    layout.buildDirectory.set(file(findProperty('nightverixBuildDir')))
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // El transformador se empaqueta dentro del archivo final. LWJGL ya llega con
+    // Minecraft y solo se necesita para compilar la interfaz. LWJGL 2 (Minecraft 1.12.2 y
+    // anteriores) va primero para que el código común solo use lo que existe en los dos.
+    implementation 'org.ow2.asm:asm:9.10.1'
+    compileOnly('org.lwjgl.lwjgl:lwjgl:2.9.3') { transitive = false }
+    compileOnly 'org.lwjgl:lwjgl:3.3.3'
+    compileOnly 'org.lwjgl:lwjgl-opengl:3.3.3'
+    compileOnly 'org.lwjgl:lwjgl-glfw:3.3.3'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    // Minecraft 1.12.2 y anteriores arrancan con Java 8.
+    options.release = 8
+    options.compilerArgs << '-Xlint:-options'
+}
+
+// Fabric, Forge y NeoForge traen su propio ASM y no admiten otro igual en el classpath,
+// así que el del Runtime viaja con otro nombre de paquete.
+def relocatedClasses = layout.buildDirectory.dir('relocated')
+
+def relocateAsm = tasks.register('relocateAsm') {
+    dependsOn classes
+    inputs.files(sourceSets.main.output.classesDirs, configurations.runtimeClasspath)
+    outputs.dir(relocatedClasses)
+    doLast {
+        def original = 'org/objectweb/asm/'
+        def relocated = 'net/nightverix/runtime/asm/'
+        def remapper = new Remapper() {
+            @Override
+            String map(String name) {
+                return name.startsWith(original) ? relocated + name.substring(original.length()) : name
+            }
+        }
+        def output = relocatedClasses.get().asFile
+        delete(output)
+        def archives = configurations.runtimeClasspath.collect { zipTree(it) }
+        (sourceSets.main.output.classesDirs.collect { fileTree(it) } + archives).each { tree ->
+            tree.matching { include '**/*.class'; exclude 'module-info.class', 'META-INF/**' }.visit { entry ->
+                if (entry.directory) return
+                def reader = new ClassReader(entry.file.bytes)
+                def writer = new ClassWriter(0)
+                reader.accept(new ClassRemapper(writer, remapper), 0)
+                def target = new File(output, remapper.map(reader.className) + '.class')
+                target.parentFile.mkdirs()
+                target.bytes = writer.toByteArray()
+            }
+        }
+    }
+}
+
+jar {
+    dependsOn relocateAsm
+    archiveBaseName = 'nightverix-runtime'
+    // El mismo archivo arranca Vanilla (Main-Class) y se engancha a los demás cargadores (Premain-Class).
+    manifest {
+        attributes(
+                'Main-Class': 'net.nightverix.runtime.NightverixBootstrap',
+                'Premain-Class': 'net.nightverix.runtime.NightverixAgent',
+                'Can-Redefine-Classes': 'true'
+        )
+    }
+    // Las clases salen solo de la carpeta con ASM reubicado; de la salida normal se toman los recursos.
+    def compiled = sourceSets.main.output.classesDirs
+    exclude { entry -> compiled.any { entry.file.toPath().startsWith(it.toPath()) } }
+    from relocatedClasses
+}

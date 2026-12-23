@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- El tema por defecto se fija aquí para evitar parpadeo (FOUC) antes de que React monte. -->
     <script>
       (function () {
         try {
@@ -15,9 +14,74 @@
         }
       })();
     </script>
+    <style>
+      html, body, #root { width: 100%; height: 100%; margin: 0; background: #050713; }
+      html[data-theme="light"] { background: #fafafa; }
+
+      #nightverix-boot {
+        position: fixed;
+        z-index: 2147483647;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        isolation: isolate;
+        color: #f7f7ff;
+        background:
+          radial-gradient(ellipse at 50% 26%, #18224b 0%, #090d20 46%, #03040a 100%);
+        animation: nv-boot-in 360ms cubic-bezier(.22, 1, .36, 1) both;
+      }
+      #nightverix-boot::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: 9%; right: 10%;
+        width: min(20vw, 170px); aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 32%, #edf3ff, #93a9df 39%, #3c4d89 72%, transparent 73%);
+        box-shadow: 0 0 72px 20px rgba(121, 152, 255, .2);
+        animation: nv-boot-moon 3.2s ease-in-out infinite;
+      }
+      .nv-boot__stars, .nv-boot__stars::before, .nv-boot__stars::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+        pointer-events: none;
+        background-image:
+          radial-gradient(circle at 12% 24%, #fff 0 1px, transparent 1.6px),
+          radial-gradient(circle at 26% 74%, #dbe6ff 0 1px, transparent 1.6px),
+          radial-gradient(circle at 48% 16%, #fff 0 1px, transparent 1.6px),
+          radial-gradient(circle at 68% 66%, #dbe6ff 0 1px, transparent 1.6px),
+          radial-gradient(circle at 86% 31%, #fff 0 1px, transparent 1.6px),
+          radial-gradient(circle at 78% 84%, #fff 0 1px, transparent 1.6px);
+        opacity: .65;
+        animation: nv-boot-stars 2.8s ease-in-out infinite;
+      }
+      .nv-boot__stars::before { transform: translate(13%, 11%); opacity: .36; animation-delay: -1.1s; }
+      .nv-boot__stars::after { transform: translate(-9%, 18%); opacity: .25; animation-delay: -2s; }
+      .nv-boot__content { display: grid; justify-items: center; gap: 16px; padding: 32px; }
+      .nv-boot__icon { width: clamp(54px, 8vw, 90px); height: auto; filter: drop-shadow(0 0 18px rgba(122, 141, 255, .6)); animation: nv-boot-mark 760ms cubic-bezier(.22, 1, .36, 1) both; }
+      .nv-boot__name { font: 600 clamp(14px, 2vw, 21px)/1.15 system-ui, sans-serif; letter-spacing: .31em; text-indent: .31em; animation: nv-boot-name 720ms 100ms cubic-bezier(.22, 1, .36, 1) both; }
+      .nv-boot__caption { font: 500 10px/1.2 system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #9ba6cf; animation: nv-boot-name 720ms 190ms cubic-bezier(.22, 1, .36, 1) both; }
+      #nightverix-boot.nv-boot--exit { pointer-events: none; animation: nv-boot-out 300ms ease-in both; }
+      @keyframes nv-boot-in { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes nv-boot-out { to { opacity: 0; transform: scale(1.012); visibility: hidden; } }
+      @keyframes nv-boot-mark { from { opacity: 0; transform: scale(.62) rotate(-8deg); } 70% { opacity: 1; transform: scale(1.08) rotate(2deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+      @keyframes nv-boot-name { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes nv-boot-moon { 50% { transform: scale(1.045); opacity: .88; } }
+      @keyframes nv-boot-stars { 50% { opacity: 1; } }
+    </style>
     <title>Nightverix Client</title>
   </head>
   <body>
+    <div id="nightverix-boot" aria-hidden="true">
+      <div class="nv-boot__stars"></div>
+      <div class="nv-boot__content">
+        <img class="nv-boot__icon" src="/nightverix-icon.png" alt="" />
+        <div class="nv-boot__name">NIGHTVERIX</div>
+        <div class="nv-boot__caption">Preparando tu experiencia :3</div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

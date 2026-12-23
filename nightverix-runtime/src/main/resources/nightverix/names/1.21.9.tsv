@@ -1,0 +1,160 @@
+# clave	mojang	obf	intermediary	srg	descriptor obf
+Minecraft	net.minecraft.client.Minecraft	fzz	net.minecraft.class_310	net.minecraft.client.Minecraft
+Window	com.mojang.blaze3d.platform.Window	ftb	net.minecraft.class_1041	com.mojang.blaze3d.platform.Window
+RenderSystem	com.mojang.blaze3d.systems.RenderSystem	com.mojang.blaze3d.systems.RenderSystem	com.mojang.blaze3d.systems.RenderSystem	com.mojang.blaze3d.systems.RenderSystem
+MouseHandler	net.minecraft.client.MouseHandler	gaa	net.minecraft.class_312	net.minecraft.client.MouseHandler
+KeyboardHandler	net.minecraft.client.KeyboardHandler	fzy	net.minecraft.class_309	net.minecraft.client.KeyboardHandler
+KeyEvent	net.minecraft.client.input.KeyEvent	gth	net.minecraft.class_11908	net.minecraft.client.input.KeyEvent
+MouseButtonInfo	net.minecraft.client.input.MouseButtonInfo	gtj	net.minecraft.class_11910	net.minecraft.client.input.MouseButtonInfo
+GameRenderer	net.minecraft.client.renderer.GameRenderer	hfk	net.minecraft.class_757	net.minecraft.client.renderer.GameRenderer
+LightTexture	net.minecraft.client.renderer.LightTexture	hfs	net.minecraft.class_765	net.minecraft.client.renderer.LightTexture
+Gui	net.minecraft.client.gui.Gui	gdc	net.minecraft.class_329	net.minecraft.client.gui.Gui
+ChatComponent	net.minecraft.client.gui.components.ChatComponent	gdq	net.minecraft.class_338	net.minecraft.client.gui.components.ChatComponent
+ChatLine	net.minecraft.client.GuiMessage$Line	fzs$a	net.minecraft.class_303$class_7590	net.minecraft.client.GuiMessage$Line
+ChatScreen	net.minecraft.client.gui.screens.ChatScreen	glg	net.minecraft.class_408	net.minecraft.client.gui.screens.ChatScreen
+DebugEntries	net.minecraft.client.gui.components.debug.DebugScreenEntries	ggh	net.minecraft.class_11631	net.minecraft.client.gui.components.debug.DebugScreenEntries
+DebugEntryList	net.minecraft.client.gui.components.debug.DebugScreenEntryList	ggj	net.minecraft.class_11633	net.minecraft.client.gui.components.debug.DebugScreenEntryList
+DebugStatus	net.minecraft.client.gui.components.debug.DebugScreenEntryStatus	ggk	net.minecraft.class_11635	net.minecraft.client.gui.components.debug.DebugScreenEntryStatus
+Options	net.minecraft.client.Options	gad	net.minecraft.class_315	net.minecraft.client.Options
+OptionInstance	net.minecraft.client.OptionInstance	gac	net.minecraft.class_7172	net.minecraft.client.OptionInstance
+ClientPacketListener	net.minecraft.client.multiplayer.ClientPacketListener	gzo	net.minecraft.class_634	net.minecraft.client.multiplayer.ClientPacketListener
+PlayerInfo	net.minecraft.client.multiplayer.PlayerInfo	gzy	net.minecraft.class_640	net.minecraft.client.multiplayer.PlayerInfo
+Entity	net.minecraft.world.entity.Entity	cdv	net.minecraft.class_1297	net.minecraft.world.entity.Entity
+LivingEntity	net.minecraft.world.entity.LivingEntity	cew	net.minecraft.class_1309	net.minecraft.world.entity.LivingEntity
+Player	net.minecraft.world.entity.player.Player	czl	net.minecraft.class_1657	net.minecraft.world.entity.player.Player
+Container	net.minecraft.world.Container	cbj	net.minecraft.class_1263	net.minecraft.world.Container
+EquipmentSlot	net.minecraft.world.entity.EquipmentSlot	cef	net.minecraft.class_1304	net.minecraft.world.entity.EquipmentSlot
+Level	net.minecraft.world.level.Level	drq	net.minecraft.class_1937	net.minecraft.world.level.Level
+LevelReader	net.minecraft.world.level.LevelReader	drt	net.minecraft.class_4538	net.minecraft.world.level.LevelReader
+BlockAndTintGetter	net.minecraft.world.level.BlockAndTintGetter	dqr	net.minecraft.class_1920	net.minecraft.world.level.BlockAndTintGetter
+LightLayer	net.minecraft.world.level.LightLayer	drz	net.minecraft.class_1944	net.minecraft.world.level.LightLayer
+ItemStack	net.minecraft.world.item.ItemStack	dhp	net.minecraft.class_1799	net.minecraft.world.item.ItemStack
+Items	net.minecraft.world.item.Items	dht	net.minecraft.class_1802	net.minecraft.world.item.Items
+MobEffect	net.minecraft.world.effect.MobEffect	ccv	net.minecraft.class_1291	net.minecraft.world.effect.MobEffect
+MobEffectInstance	net.minecraft.world.effect.MobEffectInstance	ccx	net.minecraft.class_1293	net.minecraft.world.effect.MobEffectInstance
+Holder	net.minecraft.core.Holder	jk	net.minecraft.class_6880	net.minecraft.core.Holder
+ResourceKey	net.minecraft.resources.ResourceKey	ami	net.minecraft.class_5321	net.minecraft.resources.ResourceKey
+Identifier	net.minecraft.resources.Identifier	amj	net.minecraft.class_2960	net.minecraft.resources.Identifier
+Component	net.minecraft.network.chat.Component	xx	net.minecraft.class_2561	net.minecraft.network.chat.Component
+Minecraft.screen	screen	x	field_1755	screen	
+Minecraft.level	level	r	field_1687	level	
+Minecraft.player	player	s	field_1724	player	
+Minecraft.options	options	k	field_1690	options	
+Minecraft.gui	gui	j	field_1705	gui	
+Minecraft.debugEntries	debugEntries	m	field_61504	debugEntries	
+Minecraft.mouseHandler	mouseHandler	n	field_1729	mouseHandler	
+Options.hideGui	hideGui	X	field_1842	hideGui	
+ChatComponent.trimmedMessages	trimmedMessages	l	field_2064	trimmedMessages	
+Items.TOTEM_OF_UNDYING	TOTEM_OF_UNDYING	xD	field_8288	TOTEM_OF_UNDYING	
+LightLayer.BLOCK	BLOCK	b	field_9282	BLOCK	
+LightLayer.SKY	SKY	a	field_9284	SKY	
+EquipmentSlot.HEAD	HEAD	f	field_6169	HEAD	
+EquipmentSlot.CHEST	CHEST	e	field_6174	CHEST	
+EquipmentSlot.LEGS	LEGS	d	field_6172	LEGS	
+EquipmentSlot.FEET	FEET	c	field_6166	FEET	
+DebugEntries.ENTITY_HITBOXES	ENTITY_HITBOXES	w	field_61581	ENTITY_HITBOXES	
+DebugStatus.ALWAYS_ON	ALWAYS_ON	a	field_61593	ALWAYS_ON	
+DebugStatus.NEVER	NEVER	c	field_61595	NEVER	
+Minecraft.getInstance	getInstance	W	method_1551	getInstance	()Lfzz;
+Minecraft.getConnection	getConnection	R	method_1562	getConnection	()Lgzo;
+Minecraft.getWindow	getWindow	aR	method_22683	getWindow	()Lftb;
+Window.getGuiScale	getGuiScale	s	method_4495	getGuiScale	()I
+RenderSystem.flipFrame	flipFrame	flipFrame	flipFrame	flipFrame
+MouseHandler.onButton	onButton	a	method_1601	onButton	(JLgtj;I)V
+MouseHandler.onScroll	onScroll	a	method_1598	onScroll	(JDD)V
+MouseHandler.onMove	onMove	b	method_1600	onMove	(JDD)V
+MouseHandler.handleAccumulatedMovement	handleAccumulatedMovement	a	method_55793	handleAccumulatedMovement	()V
+MouseHandler.setIgnoreFirstMove	setIgnoreFirstMove	g	method_1599	setIgnoreFirstMove	()V
+KeyboardHandler.keyPress	keyPress	a	method_1466	keyPress	(JILgth;)V
+KeyEvent.key	key	s	comp_4795	key	()I
+KeyEvent.scancode	scancode	t	comp_4796	scancode	()I
+MouseButtonInfo.button	button	s	comp_4801	button	()I
+GameRenderer.getFov	getFov	a	method_3196	getFov	(Lfzh;FZ)F
+LightTexture.updateLightTexture	updateLightTexture	a	method_3313	updateLightTexture	(F)V
+Gui.renderCrosshair	renderCrosshair	k	method_1736	renderCrosshair	(Lgdd;Lfzp;)V
+Gui.renderEffects	renderEffects	l	method_1765	renderEffects	(Lgdd;Lfzp;)V
+Gui.getChat	getChat	e	method_1743	getChat	()Lgdq;
+Gui.getGuiTicks	getGuiTicks	f	method_1738	getGuiTicks	()I
+ChatComponent.getWidth	getWidth	f	method_1811	getWidth	()I
+ChatComponent.getScale	getScale	h	method_1814	getScale	()D
+ChatComponent.getLineHeight	getLineHeight	r	method_44752	getLineHeight	()I
+ChatComponent.getLinesPerPage	getLinesPerPage	j	method_1813	getLinesPerPage	()I
+ChatComponent.isChatHidden	isChatHidden	o	method_23677	isChatHidden	()Z
+ChatLine.addedTime	addedTime	a	comp_895	addedTime	()I
+DebugEntryList.isOverlayVisible	isOverlayVisible	d	method_72776	isOverlayVisible	()Z
+DebugEntryList.setStatus	setStatus	a	method_72767	setStatus	(Lamj;Lggk;)V
+Options.gamma	gamma	az	method_42473	gamma	()Lgac;
+Options.particles	particles	aB	method_42475	particles	()Lgac;
+OptionInstance.get	get	c	method_41753	get	()Ljava/lang/Object;
+OptionInstance.set	set	a	method_41748	set	(Ljava/lang/Object;)V
+ClientPacketListener.getPlayerInfo	getPlayerInfo	a	method_2871	getPlayerInfo	(Ljava/util/UUID;)Lgzy;
+PlayerInfo.getLatency	getLatency	f	method_2959	getLatency	()I
+Entity.getX	getX	dK	method_23317	getX	()D
+Entity.getY	getY	dM	method_23318	getY	()D
+Entity.getZ	getZ	dQ	method_23321	getZ	()D
+Entity.getYRot	getYRot	dX	method_36454	getYRot	()F
+UniquelyIdentifyable.getUUID	getUUID	cT	method_5667	getUUID	()Ljava/util/UUID;
+Entity.blockPosition	blockPosition	dF	method_24515	blockPosition	()Lja;
+LivingEntity.isDeadOrDying	isDeadOrDying	eV	method_29504	isDeadOrDying	()Z
+LivingEntity.getActiveEffects	getActiveEffects	eR	method_6026	getActiveEffects	()Ljava/util/Collection;
+LivingEntity.getMainHandItem	getMainHandItem	fq	method_6047	getMainHandItem	()Ldhp;
+LivingEntity.getItemBySlot	getItemBySlot	a	method_6118	getItemBySlot	(Lcef;)Ldhp;
+Player.getAttackStrengthScale	getAttackStrengthScale	G	method_7261	getAttackStrengthScale	(F)F
+Player.getInventory	getInventory	gB	method_31548	getInventory	()Lczk;
+Container.getContainerSize	getContainerSize	b	method_5439	getContainerSize	()I
+Container.getItem	getItem	a	method_5438	getItem	(I)Ldhp;
+Level.getDayTime	getDayTime	ah	method_8532	getDayTime	()J
+Level.dimension	dimension	al	method_27983	dimension	()Lami;
+LevelReader.getBiome	getBiome	v	method_23753	getBiome	(Lja;)Ljk;
+BlockAndTintGetter.getBrightness	getBrightness	a	method_8314	getBrightness	(Ldrz;Lja;)I
+ItemStack.isEmpty	isEmpty	f	method_7960	isEmpty	()Z
+ItemStack.getItem	getItem	h	method_7909	getItem	()Ldhl;
+ItemStack.isDamageableItem	isDamageableItem	m	method_7963	isDamageableItem	()Z
+ItemStack.getDamageValue	getDamageValue	o	method_7919	getDamageValue	()I
+ItemStack.getMaxDamage	getMaxDamage	p	method_7936	getMaxDamage	()I
+ItemStack.getCount	getCount	M	method_7947	getCount	()I
+ItemStack.getHoverName	getHoverName	y	method_7964	getHoverName	()Lxx;
+MobEffectInstance.getEffect	getEffect	c	method_5579	getEffect	()Ljk;
+MobEffectInstance.getDuration	getDuration	d	method_5584	getDuration	()I
+MobEffectInstance.getAmplifier	getAmplifier	e	method_5578	getAmplifier	()I
+MobEffectInstance.isInfiniteDuration	isInfiniteDuration	b	method_48559	isInfiniteDuration	()Z
+MobEffect.getDisplayName	getDisplayName	g	method_5560	getDisplayName	()Lxx;
+MobEffect.isBeneficial	isBeneficial	j	method_5573	isBeneficial	()Z
+MobEffect.getColor	getColor	i	method_5556	getColor	()I
+Holder.value	value	a	comp_349	value	()Ljava/lang/Object;
+Holder.unwrapKey	unwrapKey	e	method_40230	unwrapKey	()Ljava/util/Optional;
+ResourceKey.identifier	location	a	method_29177	location	()Lamj;
+Identifier.getPath	getPath	a	method_12832	getPath	()Ljava/lang/String;
+Identifier.getNamespace	getNamespace	b	method_12836	getNamespace	()Ljava/lang/String;
+Component.getString	getString	getString	getString	getString
+Component.translatable	translatable	c	method_43471	translatable	(Ljava/lang/String;)Lym;
+DebugOverlay	net.minecraft.client.gui.components.DebugScreenOverlay	gdx	net.minecraft.class_340	net.minecraft.client.gui.components.DebugScreenOverlay
+EntityRenderDispatcher	net.minecraft.client.renderer.entity.EntityRenderDispatcher	hnw	net.minecraft.class_898	net.minecraft.client.renderer.entity.EntityRenderDispatcher
+TranslatableComponent	net.minecraft.network.chat.TranslatableComponent	zg	net.minecraft.class_2588	net.minecraft.network.chat.TranslatableComponent
+Options.gammaValue	gamma	cw	field_1840	gamma	
+Options.particlesValue	particles	cz	field_1882	particles	
+Minecraft.getDebugOverlay	getDebugOverlay	aT	method_53526	getDebugOverlay	()Lgdx;
+DebugOverlay.showDebugScreen	showDebugScreen	b	method_53536	showDebugScreen	()Z
+Minecraft.getEntityRenderDispatcher	getEntityRenderDispatcher	aw	method_1561	getEntityRenderDispatcher	()Lhnw;
+Entity.yRot	yRot	aZ	field_6031	yRot	
+Player.inventory	inventory	cD	field_7514	inventory	
+GuiGraphics	net.minecraft.client.gui.GuiGraphics	gdd	net.minecraft.class_332	net.minecraft.client.gui.GuiGraphics
+PoseStack	com.mojang.blaze3d.vertex.PoseStack	fua	net.minecraft.class_4587	com.mojang.blaze3d.vertex.PoseStack
+BossHealthOverlay	net.minecraft.client.gui.components.BossHealthOverlay	gdo	net.minecraft.class_337	net.minecraft.client.gui.components.BossHealthOverlay
+MutableComponent	net.minecraft.network.chat.MutableComponent	ym	net.minecraft.class_5250	net.minecraft.network.chat.MutableComponent
+GuiGraphics.fill	fill	a	method_25294	fill	(IIIII)V
+GuiGraphics.pose	pose	e	method_51448	pose	()Lorg/joml/Matrix3x2fStack;
+PoseStack.pushPose	pushPose	a	method_22903	pushPose	()V
+PoseStack.popPose	popPose	b	method_22909	popPose	()V
+PoseStack.translate	translate	a	method_22904	translate	(DDD)V
+PoseStack.scale	scale	b	method_22905	scale	(FFF)V
+BossHealthOverlay.render	render	a	method_1796	render	(Lgdd;)V
+BossHealthOverlay.events	events	h	field_2060	events	
+Gui.displayScoreboardSidebar	displayScoreboardSidebar	a	method_1757	displayScoreboardSidebar	(Lgdd;Lfpf;)V
+ChatComponent.render	render	a	method_1805	render	(Lgdd;IIIZ)V
+ChatComponent.addMessage	addMessage	a	method_44811	addMessage	(Lxx;Lyk;Lfzt;)V
+DebugOverlay.renderLines	renderLines	a	method_51745	renderLines	(Lgdd;Ljava/util/List;Z)V
+Component.literal	literal	b	method_43470	literal	(Ljava/lang/String;)Lym;
+MutableComponent.append	append	b	method_10852	append	(Lxx;)Lym;
+Entity.getXRot	getXRot	dZ	method_36455	getXRot	()F
+Entity.xRot	xRot	ba	field_5965	xRot	

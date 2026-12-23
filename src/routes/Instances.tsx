@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { EmptyState } from "../EmptyState";
-import { Button } from "../Button";
-import { Sparkline } from "../Sparkline";
-import { Instance, InstanceStats, getInstanceStats, listInstances } from "../tauri";
-import { useRunningInstances } from "../RunningInstancesContext";
-import { PageScene, PageHeader } from "../PageScene";
+import { EmptyState } from "../components/ui/EmptyState";
+import { Button } from "../components/ui/Button";
+import { Card } from "../components/ui/Card";
+import { Sparkline } from "../components/ui/Sparkline";
+import { Instance, InstanceStats, getInstanceStats, listInstances } from "../api";
+import { useRunningInstances } from "../context/RunningInstancesContext";
+import { PageScene, PageHeader } from "../components/PageScene";
 import "./Instances.css";
 
 const HISTORY_LENGTH = 30;
@@ -127,14 +128,16 @@ function RunningInstanceCard({
   }, [instanceId, startedAt]);
 
   return (
-    <div className="instance-card">
+    <Card className="instance-card">
       <div className="instance-card__top">
         <div>
           <span className="instance-card__badge">
             <span className="instance-card__dot" /> En ejecución
           </span>
           <h3>{name}</h3>
-          <span className="instance-card__meta">{versionId} · {uptime}</span>
+          <span className="instance-card__meta">
+            {versionId} · {uptime}
+          </span>
         </div>
         <Button
           variant={isActiveConsole ? "primary" : "secondary"}
@@ -165,7 +168,7 @@ function RunningInstanceCard({
           </div>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }
 

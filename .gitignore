@@ -1,32 +1,53 @@
-# Node
+# Dependencias
 node_modules/
 
-# Frontend
+# Compilación
 dist/
+dist-linux/
 *.tsbuildinfo
 vite.config.js
 vite.config.d.ts
-
-# Rust / Tauri
 src-tauri/target/
 src-tauri/gen/
+nightverix-hud-fabric/build/
+nightverix-runtime/build/
+nightverix-runtime/build-hotfix/
 
-# Environment
-.env
-.env.*
-
-# Logs
-*.log
-
-# IDE
+# Editor y sistema
+.vs/
 .vscode/
 .idea/
-
-# macOS (chatgpt me dijo que lo agregara)
+.claude/
+.gradle/
 .DS_Store
+*.log
 
-# Private authentication module
-src-tauri/src/auth.rs
+# Claves y credenciales
+.env
+.env.*
+!.env.example
+secrets/
+.ma-dev/
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Módulo privado de inicio de sesión
+auth.rs
+
+# Documentación y herramientas internas
+/docs/
+/supabase/
+/scripts/Build-Release.ps1
+/src-tauri/installer/installer.nsi
+/REGISTRO.md
+_to_delete/
+_copia-*.zip
+
+# Archivos de bloqueo
+package-lock.json
+Cargo.lock
 
 # Kanade
 !Kanade/

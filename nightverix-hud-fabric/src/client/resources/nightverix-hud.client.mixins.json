@@ -1,0 +1,24 @@
+{
+	"required": true,
+	"package": "net.nightverix.hud.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"BossBarHudAccessor",
+		"ConnectScreenMixin",
+		"EntityLabelMixin",
+		"LogoDrawerMixin",
+		"MenuDarkeningTintMixin",
+		"ParticleManagerMixin",
+		"PlayerFovMixin",
+		"ShulkerTooltipMixin",
+		"SimpleOptionValueAccessor",
+		"TitleScreenBackgroundMixin",
+		"TitleScreenButtonTintMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

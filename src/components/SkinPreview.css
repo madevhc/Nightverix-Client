@@ -1,0 +1,31 @@
+.skin-preview {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skin-preview canvas {
+  cursor: grab;
+}
+
+.skin-preview canvas:active {
+  cursor: grabbing;
+}
+
+.skin-preview {
+  position: relative;
+}
+.skin-preview__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 13px;
+  pointer-events: none;
+}

@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "nightverix-hud",
+	"version": "${version}",
+	"name": "Nightverix HUD",
+	"description": "HUD de Nightverix Client para Fabric",
+	"authors": [
+		"MA_Dev"
+	],
+	"contact": {
+		"homepage": "https://nightverixclient.netlify.app/",
+		"sources": "https://github.com/madevhc/Nightverix-Client"
+	},
+	"license": "All-Rights-Reserved",
+	"icon": "assets/nightverix-hud/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.nightverix.hud.NightverixHUD"
+		],
+		"client": [
+			"net.nightverix.hud.client.NightverixHUDClient"
+		]
+	},
+	"mixins": [
+		"nightverix-hud.mixins.json",
+		{
+			"config": "nightverix-hud.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

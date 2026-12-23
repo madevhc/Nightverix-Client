@@ -1,0 +1,92 @@
+.launcher-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.launcher-service-hint {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+.news-item p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.launcher-update {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  display: grid;
+  gap: 8px;
+}
+.launcher-update strong {
+  color: var(--text-primary);
+}
+.launcher-update p {
+  line-height: 1.5;
+}
+.launcher-update details {
+  overflow-wrap: anywhere;
+}
+.launcher-update-notes {
+  white-space: pre-wrap;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.launcher-update progress {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  accent-color: var(--accent);
+}
+.launcher-update-dock {
+  position: fixed;
+  top: 48px;
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.launcher-update-dock .launcher-update {
+  width: min(420px, calc(100vw - 112px));
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  margin: 4px 0 0;
+  background: var(--bg-elevated);
+  box-shadow: 0 12px 40px #0008;
+  overflow-wrap: anywhere;
+}
+
+.launcher-update-dock__trigger.btn {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-elevated) 74%, transparent);
+  box-shadow: 0 7px 20px -13px #000;
+}
+
+.launcher-update-dock__trigger.btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  color: var(--accent);
+}
+
+.launcher-update-icon {
+  display: block;
+}
+.launcher-update-icon--spinning {
+  animation: launcher-update-spin 0.85s linear infinite;
+}
+@keyframes launcher-update-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

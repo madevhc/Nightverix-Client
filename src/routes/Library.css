@@ -1,11 +1,8 @@
-/* ── Layout raíz ─────────────────────────────────────────────── */
 .library {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
 }
-
-/* ── Cabecera ─────────────────────────────────────────────────── */
 .library__header-row {
   display: flex;
   align-items: flex-start;
@@ -25,34 +22,29 @@
   color: var(--text-secondary);
   font-size: var(--text-base);
 }
-
-/* ── Breadcrumb ───────────────────────────────────────────────── */
-.library__breadcrumb {
+.library__wizard {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-xs);
-  color: var(--text-tertiary);
-  margin-bottom: var(--space-3);
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
-.library__bc-link {
-  border: none;
-  background: transparent;
-  font-family: var(--font-ui);
-  font-size: var(--text-xs);
-  color: var(--accent);
-  cursor: pointer;
-  padding: 0;
+.library__wizard > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.library__bc-link:hover { text-decoration: underline; }
+.library__wizard-title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
 
-.library__bc-current {
+.library__wizard-step {
+  font-size: var(--text-xs);
   color: var(--text-secondary);
 }
-
-/* ── Estado vacío ─────────────────────────────────────────────── */
 .library__empty {
   display: flex;
   flex-direction: column;
@@ -88,28 +80,20 @@
   max-width: 340px;
   line-height: var(--leading-normal);
 }
-
-/* ── Grid de instancias existentes ─────────────────────────────── */
 .library__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: var(--space-4);
 }
-
 .library__card {
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-5);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  transition: border-color var(--motion-fast) var(--ease-standard);
 }
 
-.library__card:hover { border-color: var(--border-strong); }
+.library__card:hover {
+  border-color: var(--border-strong);
+}
 
 .library__card-info {
   display: flex;
@@ -157,7 +141,8 @@
   gap: var(--space-2);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
-  transition: border-color var(--motion-fast) var(--ease-standard),
+  transition:
+    border-color var(--motion-fast) var(--ease-standard),
     color var(--motion-fast) var(--ease-standard),
     background-color var(--motion-fast) var(--ease-standard);
 }
@@ -172,8 +157,6 @@
   font-size: 24px;
   line-height: 1;
 }
-
-/* ── Pasos generales ─────────────────────────────────────────── */
 .library__step {
   display: flex;
   flex-direction: column;
@@ -184,53 +167,6 @@
   font-size: var(--text-base);
   color: var(--text-secondary);
 }
-
-/* ── Paso 1: Loaders ─────────────────────────────────────────── */
-.library__loaders {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-4);
-}
-
-.library__loader-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-5);
-  text-align: left;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  font-family: var(--font-ui);
-  transition: border-color var(--motion-fast) var(--ease-standard),
-    background-color var(--motion-fast) var(--ease-standard),
-    transform var(--motion-fast) var(--ease-standard);
-}
-
-.library__loader-card:hover {
-  border-color: var(--accent);
-  background: var(--surface-raised);
-  transform: translateY(-2px);
-}
-
-.library__loader-card:active { transform: scale(0.99); }
-
-.library__loader-icon { display: block; }
-
-.library__loader-label {
-  font-size: var(--text-base);
-  font-weight: var(--weight-semibold);
-  color: var(--text-primary);
-}
-
-.library__loader-desc {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-  line-height: var(--leading-normal);
-}
-
-/* ── Paso 2: Versiones ───────────────────────────────────────── */
 .library__search {
   display: flex;
   align-items: center;
@@ -259,7 +195,9 @@
   font-size: var(--text-sm);
 }
 
-.library__search input::placeholder { color: var(--text-tertiary); }
+.library__search input::placeholder {
+  color: var(--text-tertiary);
+}
 
 .library__versions {
   display: flex;
@@ -280,7 +218,8 @@
   color: var(--text-primary);
   cursor: pointer;
   text-align: left;
-  transition: background-color var(--motion-fast) var(--ease-standard),
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
     border-color var(--motion-fast) var(--ease-standard);
 }
 
@@ -342,11 +281,9 @@
 .library__java-status {
   color: var(--text-secondary);
 }
-
-/* ── Paso 3: Configuración ───────────────────────────────────── */
-.library__step--configure { max-width: 520px; }
-
-/* ── Selector de loader ──────────────────────────────────────────── */
+.library__step--configure {
+  max-width: 520px;
+}
 .library__loaders {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -366,7 +303,8 @@
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
   cursor: pointer;
-  transition: border-color var(--motion-fast) var(--ease-standard),
+  transition:
+    border-color var(--motion-fast) var(--ease-standard),
     transform var(--motion-fast) var(--ease-standard);
 }
 
@@ -463,44 +401,11 @@
   line-height: var(--leading-normal);
 }
 
-.library__config-summary {
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  padding: var(--space-4);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-3);
-}
-
-.library__config-summary div {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.library__config-summary span {
-  font-size: var(--text-xs);
-  color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.library__config-summary strong {
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  color: var(--text-primary);
-}
-
 .library__config-actions {
   display: flex;
   gap: var(--space-3);
   justify-content: flex-end;
 }
-
-/* ── Done feedback ───────────────────────────────────────────── */
 .library__done {
   display: flex;
   align-items: center;
@@ -516,16 +421,18 @@
 }
 
 @keyframes fade-in {
-  from { opacity: 0; transform: translateY(4px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-
-/* ── Badge de loader en la card ──────────────────────────────── */
 .library__card-loader {
   display: flex;
 }
-
-/* ── Barra de progreso de descarga ───────────────────────────── */
 .progress {
   display: flex;
   flex-direction: column;
@@ -562,4 +469,3 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-

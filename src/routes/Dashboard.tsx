@@ -1,192 +1,219 @@
-import { useEffect, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
+import { invoke } from "@tauri-apps/api/core";
 import { Link } from "react-router-dom";
-import {
-  PublicAccount,
-  getActiveAccount,
-  getSystemInfo,
-  listInstances,
-} from "../tauri";
-import { PageScene } from "../PageScene";
+import { Instance, PublicAccount, getActiveAccount, getSystemInfo, listInstances } from "../api";
+import { PageScene } from "../components/PageScene";
+import { PlayMenu } from "../components/PlayMenu";
+import { Card } from "../components/ui/Card";
+import { EmptyState } from "../components/ui/EmptyState";
+import { SkinPreview } from "../components/SkinPreview";
+import { CachedAvatar } from "../components/CachedAvatar";
+import { LauncherNews } from "../components/LauncherServices";
 import "./Dashboard.css";
-
-const NEWS = [
-  {
-    tag: "Novedad",
-    title: "Cuentas de Microsoft reales",
-    body: "El login ya pasa por Xbox Live y XSTS de verdad, con selector multi-cuenta.",
-    icon: <UserIcon />,
-  },
-  {
-    tag: "Rendimiento",
-    title: "Descargas de assets en paralelo",
-    body: "24 archivos a la vez en vez de uno por uno — instancias listas mucho antes.",
-    icon: <BoltIcon />,
-  },
-  {
-    tag: "En camino",
-    title: "Soporte para Fabric y Forge",
-    body: "Vanilla ya funciona de punta a punta. Los loaders con mods son el siguiente paso.",
-    icon: <PuzzleIcon />,
-  },
-];
-
-function skinHeadUrl(username: string) {
-  return `https://mc-heads.net/avatar/${encodeURIComponent(username)}/64`;
-}
 
 export default function Dashboard() {
   const [account, setAccount] = useState<PublicAccount | null>(null);
-  const [instanceCount, setInstanceCount] = useState(0);
-  const [ramTotalMb, setRamTotalMb] = useState<number | null>(null);
+  const [instances, setInstances] = useState<Instance[]>([]);
   const [appVersion, setAppVersion] = useState("0.1.0");
-  const [fps, setFps] = useState(0);
-  const [pingMs, setPingMs] = useState<number | null>(null);
 
-  // ── Datos reales (no inventados) ──────────────────────────────────────
   useEffect(() => {
-    getActiveAccount().then(setAccount).catch(() => setAccount(null));
-    listInstances().then((list) => setInstanceCount(list.length));
-    getSystemInfo().then((info) => {
-      setRamTotalMb(info.totalMemoryMb);
-      setAppVersion(info.appVersion);
+    let mounted = true;
+    void Promise.all([
+      getActiveAccount()
+        .then(async (active) => {
+          if (active) return active;
+          const username = await invoke<string>("get_offline_username");
+          return { id: "nightverix-local", username, mcUuid: "" } satisfies PublicAccount;
+        })
+        .catch(() => null),
+      listInstances().catch(() => []),
+      getSystemInfo().catch(() => null),
+    ]).then(([active, savedInstances, system]) => {
+      if (!mounted) return;
+      setAccount(active);
+      setInstances(savedInstances);
+      if (system) setAppVersion(system.appVersion);
     });
+    return () => {
+      mounted = false;
+    };
   }, []);
 
-  // FPS real de la propia interfaz (no del juego, del launcher).
-  useEffect(() => {
-    let frames = 0;
-    let last = performance.now();
-    let raf: number;
-    function tick(now: number) {
-      frames++;
-      if (now - last >= 1000) {
-        setFps(frames);
-        frames = 0;
-        last = now;
-      }
-      raf = requestAnimationFrame(tick);
-    }
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  // Ping real: tiempo de ida y vuelta a los servidores de Mojang.
-  useEffect(() => {
-    let cancelled = false;
-    async function measure() {
-      const start = performance.now();
-      try {
-        await fetch("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json", { method: "HEAD", cache: "no-store" });
-        if (!cancelled) setPingMs(Math.round(performance.now() - start));
-      } catch {
-        if (!cancelled) setPingMs(null);
-      }
-    }
-    measure();
-    const interval = setInterval(measure, 15000);
-    return () => { cancelled = true; clearInterval(interval); };
-  }, []);
+  const installedCount = useMemo(
+    () => instances.reduce((count, instance) => count + Number(instance.installed), 0),
+    [instances],
+  );
 
   return (
-    <PageScene>
-      <div className="mainmenu__brand">
+    <PageScene className="page-scene--home">
+      <div className="mainmenu__brand" aria-label="Nightverix Client">
         <img src="/nightverix-icon.png" alt="" className="mainmenu__logo" />
-        NIGHTVERIX
+        <span>NIGHTVERIX</span>
       </div>
 
-      <div className="mainmenu__main">
-        <div className="glass-card glass-card--hero">
-          <img src="/nightverix-icon.png" alt="" className="glass-card__watermark" />
+      <main className="mainmenu__dashboard">
+        <Card className="mainmenu__launch" padding="lg">
+          <Link
+            to="/account"
+            className="mainmenu__greeting"
+            title="Gestionar cuentas y cambiar de usuario"
+          >
+            {account && account.id !== "nightverix-local" ? (
+              <CachedAvatar username={account.username} className="mainmenu__greeting-avatar" />
+            ) : (
+              <span
+                className="mainmenu__greeting-avatar mainmenu__greeting-avatar--empty"
+                aria-hidden="true"
+              />
+            )}
+            <span className="mainmenu__greeting-text">
+              <small>
+                {account?.id === "nightverix-local"
+                  ? "Perfil local"
+                  : account
+                    ? "Sesión activa"
+                    : "Sin sesión"}
+              </small>
+              <strong>{account?.username ?? "Invitado"}</strong>
+            </span>
+            <span className="mainmenu__account-action">
+              Gestionar cuenta <ArrowIcon />
+            </span>
+          </Link>
 
-          <div className="glass-card--hero__body">
-            <span className="mainmenu__eyebrow">Bienvenido de vuelta</span>
-            <h1>{account ? account.username : "Jugador"}</h1>
-            <p>Tu biblioteca, tus mods y tu cuenta, todo desde aquí.</p>
-
-            <Link to="/library" className="glow-btn">
-              <span>▶ Jugar</span>
+          <div className="mainmenu__hero-copy">
+            <span className="mainmenu__eyebrow">LISTO PARA JUGAR</span>
+            <h1>
+              Tu próxima partida
+              <br />
+              empieza aquí.
+            </h1>
+            <p>Elige una instancia, personaliza la experiencia y vuelve a tu mundo.</p>
+          </div>
+          <PlayMenu instances={instances} />
+          <nav className="mainmenu__quick-links" aria-label="Accesos rápidos">
+            <Link to="/library">
+              <span className="mainmenu__quick-icon">
+                <LibraryIcon />
+              </span>
+              <span>
+                <strong>Biblioteca</strong>
+                <small>{installedCount} instancias instaladas</small>
+              </span>
+              <ArrowIcon />
             </Link>
-
-            <div className="mainmenu__chips">
-              <Link to="/library" className="mainmenu__chip">
-                <strong>{instanceCount}</strong>
-                <span>Instancias</span>
-              </Link>
-              <Link to="/mods" className="mainmenu__chip">
-                <strong>0</strong>
-                <span>Mods</span>
-              </Link>
-              <Link to="/account" className="mainmenu__chip">
-                <strong>{account ? "●" : "—"}</strong>
-                <span>{account ? "Cuenta activa" : "Sin sesión"}</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <aside className="glass-card glass-card--news">
-          <h2>Noticias</h2>
-          <div className="news-list">
-            {NEWS.map((item) => (
-              <div className="news-item" key={item.title}>
-                <div className="news-item__thumb">{item.icon}</div>
-                <div>
-                  <span className="news-item__tag">{item.tag}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </aside>
-      </div>
-
-      <div className="statusbar">
-        <div className="statusbar__user">
-          {account ? (
-            <img src={skinHeadUrl(account.username)} alt="" className="statusbar__avatar" />
-          ) : (
-            <span className="statusbar__avatar statusbar__avatar--empty" />
-          )}
-          <span>{account ? account.username : "Sin iniciar sesión"}</span>
-        </div>
-
-        <div className="statusbar__metrics">
-          <span title="Versión de Nightverix Client">v{appVersion}</span>
-          <span title="Fotogramas por segundo de la interfaz">{fps} FPS</span>
-          <span title="RAM total del sistema">{ramTotalMb ? `${(ramTotalMb / 1024).toFixed(1)} GB` : "…"}</span>
-          <span title="Latencia a los servidores de Mojang">{pingMs != null ? `${pingMs} ms` : "sin conexión"}</span>
-        </div>
-      </div>
+            <Link to="/mods">
+              <span className="mainmenu__quick-icon">
+                <ModsIcon />
+              </span>
+              <span>
+                <strong>Explorar mods</strong>
+                <small>Haz tuya cada partida</small>
+              </span>
+              <ArrowIcon />
+            </Link>
+          </nav>
+        </Card>
+        <ProfilePanel account={account} />
+        <Card className="mainmenu__news" padding="md">
+          <LauncherNews />
+        </Card>
+      </main>
+      <footer className="statusbar">
+        <span title="Versión Alpha de Nightverix Client">v{appVersion}</span>
+      </footer>
     </PageScene>
+  );
+}
+
+const ProfilePanel = memo(function ProfilePanel({ account }: { account: PublicAccount | null }) {
+  return (
+    <Card className="mainmenu__profile" padding="md">
+      <div className="mainmenu__profile-heading">
+        <span>TU PERFIL</span>
+        <Link to="/account">
+          Personalizar <ArrowIcon />
+        </Link>
+      </div>
+      {account ? (
+        <>
+          <SkinPreview accountId={account.id} username={account.username} />
+          <span className="mainmenu__skin-caption">
+            Skin de <strong>{account.username}</strong> · arrastra para girar
+          </span>
+        </>
+      ) : (
+        <EmptyState
+          icon={<UserIcon />}
+          title="Sin sesión iniciada"
+          description="Iniciá sesión para ver tu skin girando acá."
+          action={
+            <Link to="/account" className="btn btn--primary btn--sm">
+              Iniciar sesión
+            </Link>
+          }
+        />
+      )}
+    </Card>
+  );
+});
+
+function ArrowIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M5 12h13M13 6l6 6-6 6"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function LibraryIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="m12 4 7 4v8l-7 4-7-4V8l7-4Z"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+      <path
+        d="m5 8 7 4 7-4M12 12v8"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ModsIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M5 7.5h5V5a2 2 0 1 1 4 0v2.5h5v5h-2.5a2 2 0 1 0 0 4H19v2.5H14V17a2 2 0 1 0-4 0v2.5H5v-5h2.5a2 2 0 1 0 0-4H5v-3Z"
+        stroke="currentColor"
+        strokeWidth="1.65"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
 function UserIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="8.2" r="3.4" stroke="#fff" strokeWidth="1.6" />
-      <path d="M5 19.5c0-3.3 3.13-6 7-6s7 2.7 7 6" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function BoltIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-      <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function PuzzleIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="8.2" r="3.4" stroke="currentColor" strokeWidth="1.6" />
       <path
-        d="M9.5 4.5h3a1.5 1.5 0 0 1 1.5 1.9c-.1.5.3 1.1.9 1.1H16a2 2 0 0 1 2 2v1.6c0 .6.6 1 1.1.9a1.5 1.5 0 0 1 1.9 1.5v3a1.5 1.5 0 0 1-1.9 1.5c-.5-.1-1.1.3-1.1.9V21a2 2 0 0 1-2 2h-1.6c-.6 0-1-.6-.9-1.1a1.5 1.5 0 0 0-1.5-1.9h-3a1.5 1.5 0 0 0-1.5 1.9c.1.5-.3 1.1-.9 1.1H5a2 2 0 0 1-2-2v-1.6c0-.6-.6-1-1.1-.9A1.5 1.5 0 0 1 .5 15.9v-3a1.5 1.5 0 0 1 1.9-1.5c.5.1 1.1-.3 1.1-.9V9a2 2 0 0 1 2-2h1.6c.6 0 1-.6.9-1.1A1.5 1.5 0 0 1 9.5 4.5Z"
-        stroke="#fff"
-        strokeWidth="1.4"
-        strokeLinejoin="round"
+        d="M5 19.5c0-3.3 3.13-6 7-6s7 2.7 7 6"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
       />
     </svg>
   );

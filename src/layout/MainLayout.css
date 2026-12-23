@@ -7,8 +7,8 @@
 
 .main-layout__content {
   position: absolute;
-  top: 40px; /* alto del TitleBar */
-  left: 72px; /* ancho del Sidebar */
+  top: 40px;
+  left: 72px;
   right: 0;
   bottom: 0;
   overflow-y: auto;
